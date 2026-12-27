@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "concurrently \"vite\" \"node server.js\"",
     "build": "vite build",
-    "server": "node server.js"
+    "server": "node server.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

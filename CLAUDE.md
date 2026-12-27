@@ -273,7 +273,7 @@ Open `http://localhost:5173` in your browser.
 - **Slug collision detection** — warns if a `blog/{slug}.md` file already exists
 - **Category/tag autocomplete** — shows existing values from blog posts as clickable chips + hardcoded defaults (PPC, SEO, Pharma, Rx, HCP, AI, OTC, Employer Branding)
 - **AI-powered "Analyze Article"** — single-click analysis using Gemini 2.5 Flash-Lite that auto-fills: SEO meta title (60 chars), meta description (155 chars), slug, featured image prompt + SEO filename, and 2 body image prompts with target sections
-- **Featured image generation** — generates photorealistic images via Gemini 3 Pro Image (Nano Banana Pro) with preview, editable SEO filename, and auto-set `featured_image` path
+- **Featured image generation** — generates photorealistic images via Codex (ChatGPT subscription, no per-image cost) with preview, editable SEO filename, and auto-set `featured_image` path
 - **Body image generation & drag-drop** — generate section images from AI-suggested or custom prompts with editable SEO filenames, drag thumbnails into drop zones in the preview to insert markdown image references
 - **SEO meta fields** — `custom_fields: meta_title` and `meta_description` in YAML front matter with character counters
 - **Translation** — translate articles to multiple languages via DeepL API with formality control, quota tracking, and batch save
@@ -284,7 +284,7 @@ Open `http://localhost:5173` in your browser.
 - **Czech/Slovak typography cleanup** — normalizes typographic quotes, dashes, non-breaking spaces
 
 ### Architecture
-- `_converter/web/server.js` — Express API (port 3001): blog file listing, categories/tags extraction, article analysis (Gemini), image generation (Gemini), image serving, file saving, translation (DeepL)
+- `_converter/web/server.js` — Express API (port 3001): blog file listing, categories/tags extraction, article analysis (Gemini), image generation (Codex), image serving, file saving, translation (DeepL)
 - `_converter/web/src/App.jsx` — React UI: tabbed layout (Converter + Translate) with 3-column converter (paste, form, preview) and drag-and-drop image insertion
 - `_converter/web/src/lib/api.js` — Client-side fetch wrappers for AI, image, and translation endpoints
 - `_converter/web/src/lib/slug.js` — SK/CZ-aware slug generation
@@ -300,19 +300,19 @@ Image generation is fully integrated into the web converter app. No separate CLI
 
 ### Setup
 - **API keys**: Set in `.env` file at repo root (gitignored):
-  - `GEMINI_API_KEY` — for AI analysis and image generation
+  - `GEMINI_API_KEY` — for AI article analysis only (images use Codex CLI)
   - `DEEPL_API_KEY` — for article translation (optional)
 - **Models**:
   - Text analysis (SEO/images): `gemini-2.5-flash-lite` (cheap, $0.10/$0.40 per 1M tokens)
   - Language quality check: `gemini-2.5-flash` (thinking model — reasons step-by-step about Slovak/Czech phrasing)
-  - Image generation: `gemini-3-pro-image-preview` (Nano Banana Pro — uses internal "Thinking" for high-fidelity output)
+  - Image generation: Codex CLI built-in image generation (`gpt-6.2-sol`, effort high); needs the ChatGPT app signed in on this Mac
 
 ### Workflow
 
 1. Paste article content into the web app
 2. Click **"Analyze Article"** — two parallel AI calls: flash-lite returns SEO meta/slug/image prompts, flash (thinking) returns language quality corrections
 3. Review and edit any AI-suggested values
-4. Click **"Generate"** on each image prompt — Gemini 3 Pro creates the image
+4. Click **"Generate"** on each image prompt — Codex creates the image (about 1–3 minutes)
 5. Featured image is auto-set in front matter; body images are dragged into drop zones in the preview
 
 ### Image Style
@@ -331,7 +331,7 @@ Image generation is fully integrated into the web converter app. No separate CLI
 | Method | Path | Purpose |
 |--------|------|---------|
 | `POST` | `/api/analyze-article` | AI analysis → meta, slug, image prompts |
-| `POST` | `/api/generate-image` | Generate image via Gemini 3 Pro, save to disk |
+| `POST` | `/api/generate-image` | Generate image via Codex, save to disk |
 | `GET` | `/api/images/:slug/:filename` | Serve generated images for preview |
 | `GET` | `/api/blog-files` | List existing .md files |
 | `GET` | `/api/categories` | Extract categories/tags from blog posts |

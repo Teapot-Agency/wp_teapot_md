@@ -38,7 +38,7 @@ export async function analyzeArticle(title, content) {
 }
 
 /**
- * Generate an image via Gemini for a given post.
+ * Generate an image via Codex for a given post.
  *
  * @param {string} slug        - The post slug (used for image directory).
  * @param {string} prompt      - The image generation prompt.

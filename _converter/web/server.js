@@ -24,7 +24,7 @@ app.listen(PORT, () => {
   console.log(`Blog directory: ${blogDir}`);
   console.log(`Images directory: ${imagesDir}`);
   if (!process.env.GEMINI_API_KEY) {
-    console.warn('WARNING: GEMINI_API_KEY is not set. Image generation and AI features will be unavailable.');
+    console.warn('WARNING: GEMINI_API_KEY is not set. Article analysis will be unavailable (images use Codex).');
   }
   if (!process.env.DEEPL_API_KEY) {
     console.warn('WARNING: DEEPL_API_KEY is not set. Translation features will be unavailable.');
