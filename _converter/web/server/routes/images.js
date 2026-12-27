@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import fs from 'fs';
 import path from 'path';
-import { imagesDir, DEFAULT_STYLE_PREFIX } from '../config.js';
+import { imagesDir, DEFAULT_STYLE_PREFIX, CODEX_BIN } from '../config.js';
 import {
   promptToFilename,
   promptToAlt,
@@ -12,7 +12,7 @@ import {
 
 const router = Router();
 
-// POST /api/generate-image — generate an image with Gemini and save to _images/{slug}/
+// POST /api/generate-image — generate an image with Codex and save to _images/{slug}/
 router.post('/api/generate-image', async (req, res) => {
   try {
     const { slug, prompt, seoFilename, aspectRatio, useStylePrefix } = req.body;
@@ -23,8 +23,8 @@ router.post('/api/generate-image', async (req, res) => {
     if (!prompt || typeof prompt !== 'string') {
       return res.status(400).json({ error: 'prompt is required' });
     }
-    if (!process.env.GEMINI_API_KEY) {
-      return res.status(503).json({ error: 'GEMINI_API_KEY is not configured' });
+    if (!fs.existsSync(CODEX_BIN)) {
+      return res.status(503).json({ error: 'Codex CLI was not found (install the ChatGPT app or set CODEX_BIN)' });
     }
 
     const filename = seoFilename || promptToFilename(prompt);

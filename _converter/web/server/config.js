@@ -18,11 +18,17 @@ export const blogDir = path.join(repoRoot, 'blog');
 export const imagesDir = path.join(repoRoot, '_images');
 
 // AI model identifiers
-export const MODEL_IMAGE = 'gemini-3-pro-image-preview';
+// Images: Codex CLI built-in image generation, covered by the ChatGPT subscription (no per-image cost)
+export const MODEL_IMAGE = 'gpt-6.2-sol';
+export const IMAGE_EFFORT = 'high';
+export const IMAGE_TIMEOUT_MS = 10 * 60 * 1000;
+export const IMAGE_MAX_ATTEMPTS = 2;
+export const CODEX_BIN = process.env.CODEX_BIN ||
+  '/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex';
 export const MODEL_TEXT = 'gemini-2.5-flash-lite';
 export const MODEL_THINKING = 'gemini-2.5-flash';
 
-// Retry / image processing
+// Retry (text models) / image processing
 export const MAX_RETRIES = 3;
 export const RETRY_DELAYS = [1000, 2000, 4000];
 export const MAX_IMAGE_WIDTH = 1600;

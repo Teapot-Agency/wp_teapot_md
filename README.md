@@ -27,7 +27,7 @@ wp_teapot_md/
 │   └── post-template.md
 ├── _converter/                # Document conversion & image generation tools
 │   ├── convert.py             # PDF/DOCX/RTF → Markdown converter
-│   ├── generate_images.py     # AI image generation (Nano Banana Pro)
+│   ├── web/                   # Web converter with AI image generation (Codex)
 │   ├── requirements.txt       # Python dependencies
 │   └── lib/                   # Shared library modules
 ├── input/                     # Drop documents here for conversion
@@ -78,16 +78,9 @@ python _converter/convert.py input/article.pdf        # Convert specific file
 python _converter/convert.py --output-dir blog/seo/   # Specify output location
 ```
 
-### AI Image Generator (`_converter/generate_images.py`)
+### AI Image Generator (web app in `_converter/web`)
 
-Generates images for blog posts using Nano Banana Pro (Gemini 3 Pro Image Preview). Claude Code reads the article, crafts context-aware prompts, and invokes this tool.
-
-```bash
-python _converter/generate_images.py blog/my-post.md \
-    -p "Prompt 1" "Prompt 2" "Prompt 3"
-```
-
-Requires `GEMINI_API_KEY` environment variable. Images are saved to `_images/{slug}/` and inserted into the Markdown file.
+Images for blog posts are generated in the web converter by Codex, covered by the ChatGPT subscription. It needs the ChatGPT app installed and signed in on the same Mac. Images are saved to `_images/{slug}/`. See `CLAUDE.md` for details.
 
 ### Setup
 
